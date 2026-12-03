@@ -5,25 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Center Watch for Tribal Nations · Minnesota</title>
 <meta name="description" content="Minnesota data center proposals near reservations and in treaty cession areas, from official state notices, with review stage and comment deadlines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 /* ===== Tokens ===== */
 :root{
-  --forest-900:#1b2a22; --forest-700:#2c4a3a; --forest-500:#3f6b55; --forest-100:#e6efe9;
-  --earth-700:#6b4a2b; --earth-500:#8a6640; --earth-100:#f3ece2;
-  --paper:#f8f6f1; --card:#ffffff; --line:#e3ded3; --line-2:#d3ccbe;
-  --ink:#16191a; --ink-2:#4b4f4c; --ink-3:#7a7d78;
-  --conf:#2a78d6; --poss:#eb6834; --rel:#1baf7a;
-  --open:#b3261e; --open-bg:#fcebe9; --hl:#e8a400;
+  --forest-900:#202923; --forest-700:#315D49; --forest-500:#315D49; --forest-100:#e8efe9;
+  --earth-700:#A98252; --earth-500:#A98252; --earth-100:#f3ece2;
+  --paper:#F7F7F3; --card:#ffffff; --line:#e3ded3; --line-2:#d3ccbe;
+  --ink:#202923; --ink-2:#4b4f4c; --ink-3:#6d7069;
+  --conf:#356FA3; --conf-text:#2B5A84; --poss:#C87536; --poss-text:#9A5A28; --rel:#3a7a5c;
+  --open:#B6423C; --open-bg:#fcebe9; --hl:#e8a400;
+  --green-2:#8BA58E; --treaty:#A98252;
   --r-sm:6px; --r:10px; --r-lg:14px;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
-  --shadow:0 1px 2px rgba(20,24,22,.06),0 4px 14px rgba(20,24,22,.06);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:36px;
+  --shadow:0 1px 3px rgba(20,24,22,.05),0 4px 16px rgba(20,24,22,.06);
   --head-h:auto;
+  --heading:'Source Sans 3',Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{overflow-x:hidden;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;min-height:100vh}
+body{overflow-x:hidden;font:15px/1.55 Inter,'Source Sans 3',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;min-height:100vh}
+h1,h2,h3,h4,.brand b,.metric .n{font-family:var(--heading)}
 a{color:var(--forest-500)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
@@ -43,20 +49,22 @@ nav.main button{white-space:nowrap}
 nav.main{margin-left:auto;display:flex;gap:4px}
 nav.main button{background:none;border:0;color:#fff;opacity:.85;padding:8px 12px;border-radius:var(--r-sm);cursor:pointer;font-size:14px}
 nav.main button:hover,nav.main button[aria-current=true]{opacity:1;background:rgba(255,255,255,.12)}
-.lede{padding:14px 24px 0;max-width:900px;font-size:14.5px;opacity:.9;margin:0}
+.lede{padding:10px 24px 0;max-width:800px;font-size:14px;opacity:.88;margin:0;line-height:1.5}
 .lede a{color:#fff}
-.ticker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin:14px 24px 18px;background:rgba(255,255,255,.14);border-radius:var(--r);overflow:hidden}
-.metric{background:rgba(18,30,24,.55);border:0;text-align:left;padding:10px 14px;cursor:pointer;color:#fff;backdrop-filter:blur(2px)}
+.summary{margin:12px 24px 16px}
+.ticker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border-radius:var(--r);overflow:hidden}
+.metric{background:rgba(18,30,24,.55);border:0;text-align:left;padding:12px 16px;cursor:pointer;color:#fff;backdrop-filter:blur(2px)}
 .metric:hover{background:rgba(18,30,24,.35)}
 .metric[aria-pressed=true]{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 #fff}
-.metric .n{font-size:26px;font-weight:700;line-height:1.1;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px}
+.metric .n{font-size:28px;font-weight:700;line-height:1.1;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px}
 .metric .n small{font-size:12px;font-weight:500;opacity:.75;letter-spacing:0}
 .metric .l{font-size:12.5px;opacity:.85;display:flex;align-items:center;gap:6px}
 .metric .sw{width:9px;height:9px;border-radius:50%;flex:none}
+.res-note{margin:8px 0 0;font-size:12.5px;opacity:.8;color:#fff}
 
 /* ===== App layout ===== */
 .app>*{min-width:0}
-.app{flex:1;display:grid;grid-template-columns:380px 1fr;min-height:620px;height:calc(100vh - 0px);max-height:900px;border-top:1px solid var(--line)}
+.app{flex:1;display:grid;grid-template-columns:minmax(320px,35%) 1fr;min-height:620px;height:calc(100vh - 0px);max-height:none;border-top:1px solid var(--line)}
 .explorer{display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--line);min-height:0}
 .ex-head{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 .search{position:relative}
@@ -75,22 +83,29 @@ nav.main button:hover,nav.main button[aria-current=true]{opacity:1;background:rg
 .empty{color:var(--ink-3);padding:20px 8px;text-align:center}
 
 /* project card */
-.pc{position:relative;display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 12px 16px;margin:8px 0;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.pc{position:relative;display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 14px 18px;margin:8px 0;cursor:pointer;transition:border-color .12s,box-shadow .12s}
 .pc::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--conf)}
 .pc[data-cat=possible]::before{background:var(--poss)}
 .pc[data-cat=related]::before{background:var(--rel)}
 .pc:hover{border-color:var(--line-2);box-shadow:var(--shadow)}
 .pc[aria-current=true]{border-color:var(--forest-500);box-shadow:0 0 0 2px var(--forest-500)}
-.pc .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef3fb;color:#1d4f8f;white-space:nowrap}
-.tag.possible{background:#fdeee6;color:#9a3d14}.tag.related{background:#e5f6ef;color:#0d6b49}
+.pc-class{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.pc-class.confirmed{color:var(--conf-text)}
+.pc-class.possible{color:var(--poss-text)}
+.pc-class.related{color:var(--rel)}
+.pc h3{font-size:16px;line-height:1.3;margin:0 0 3px}
+.pc .loc{font-size:13px;color:var(--ink-2)}
+.pc-comment{font-size:12.5px;color:var(--ink-3);margin-top:8px;padding:6px 10px;border-radius:var(--r-sm);background:#f5f4f0;border-left:3px solid var(--line-2)}
+.pc-comment.open{background:var(--open-bg);border-left-color:var(--open);color:var(--open)}
+.pc-comment .pc-comment-label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block}
+.pc .rel{font-size:12.5px;color:var(--ink-2);margin-top:6px;display:flex;gap:6px;align-items:flex-start}
+.pc .rel svg{flex:none;margin-top:3px}
+.pc .stage{font-size:12px;color:var(--ink-3);margin-top:4px}
+.pc-link{display:block;margin-top:8px;font-size:12.5px;color:var(--forest-500);font-weight:500}
+.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef3fb;color:var(--conf-text);white-space:nowrap}
+.tag.possible{background:#fdeee6;color:var(--poss-text)}.tag.related{background:#e5f6ef;color:#0d6b49}
 .tag.open{background:var(--open-bg);color:var(--open)}
 .tag.closed{background:#f0eee9;color:var(--ink-3)}
-.pc h3{font-size:15.5px;line-height:1.3;margin:0 0 2px}
-.pc .loc{font-size:13px;color:var(--ink-2)}
-.pc .rel{font-size:13px;color:var(--ink-2);margin-top:6px;display:flex;gap:6px;align-items:flex-start}
-.pc .rel svg{flex:none;margin-top:3px}
-.pc .stage{font-size:12.5px;color:var(--ink-3);margin-top:4px}
 
 /* ===== Map ===== */
 .mapwrap{position:relative;min-height:0;background:#e9e6df}
@@ -111,7 +126,7 @@ nav.main button:hover,nav.main button[aria-current=true]{opacity:1;background:rg
 .legend .more{display:block;margin-top:6px;font-size:12px}
 .layers{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
 .layers label{display:flex;gap:4px;align-items:center;cursor:pointer}
-.tlabel{background:none;border:0;box-shadow:none;color:#4e3317;font:600 11.5px/1.25 Inter,system-ui,sans-serif;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap;text-align:center}
+.tlabel{background:none;border:0;box-shadow:none;color:#6b4a2b;font:600 11.5px/1.25 Inter,system-ui,sans-serif;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap;text-align:center}
 .rlabel{background:none;border:0;box-shadow:none;color:#1f4a36;font:600 11px/1.2 Inter,system-ui,sans-serif;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .leaflet-tooltip.tlabel::before,.leaflet-tooltip.rlabel::before{display:none}
 .mk-tip{font-size:12.5px}
@@ -121,10 +136,12 @@ nav.main button:hover,nav.main button[aria-current=true]{opacity:1;background:rg
 #panel.show{transform:none}
 .p-bar{position:sticky;top:0;z-index:2;display:flex;gap:6px;align-items:center;padding:10px 14px;background:rgba(248,246,241,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
 .p-bar .x{margin-left:auto;font-size:20px;line-height:1;padding:4px 10px}
-.p-body{padding:18px 22px 32px}
-.p-body h2{font-size:22px;line-height:1.25;margin:10px 0 2px;letter-spacing:-.01em}
+.p-body{padding:20px 24px 36px}
+.p-body h2{font-size:22px;line-height:1.25;margin:8px 0 2px;letter-spacing:-.01em;font-family:var(--heading)}
 .p-loc{color:var(--ink-2);margin:0}
 .p-loc small{color:var(--ink-3)}
+.p-review{font-size:12px;color:var(--ink-3);margin-top:4px;display:flex;align-items:center;gap:5px}
+.p-review::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line-2)}
 .callout{border-radius:var(--r);padding:12px 14px;margin:16px 0 0;border:1px solid var(--line);background:#fff}
 .callout.open{background:var(--open-bg);border-color:#f1c2bd}
 .callout .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
@@ -136,7 +153,7 @@ nav.main button:hover,nav.main button[aria-current=true]{opacity:1;background:rg
 .fact .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .fact .v{font-size:14.5px;margin-top:3px}
 .fact .v small{display:block;color:var(--ink-2);font-size:13px;margin-top:2px}
-.sec{margin-top:22px}
+.sec{margin-top:22px}.sec .sec.todo{margin-top:12px}
 .sec h4{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .sec p,.sec li{font-size:14.5px;margin:6px 0}
 .sec ul{padding-left:18px;margin:0}
@@ -149,6 +166,7 @@ nav.main button:hover,nav.main button[aria-current=true]{opacity:1;background:rg
 .tl .s{font-size:14px}
 .tl q{display:block;color:var(--ink-2);font-style:italic;font-size:13.5px;margin-top:3px}
 .caveat{font-size:12.5px;color:var(--ink-3);margin-top:22px;border-top:1px solid var(--line);padding-top:10px}
+.geo-caveat{color:var(--ink-3);font-size:13px;margin-top:8px}
 
 /* glossary terms + popover */
 .term{border:0;background:none;padding:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;text-decoration:underline dotted 1.5px;text-underline-offset:3px;cursor:help}
@@ -182,9 +200,11 @@ footer a{color:var(--ink-2)}
 /* ===== Mobile ===== */
 .mtabs{display:none}
 @media (max-width:900px){
-  .ticker{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 16px 14px}
+  .summary{margin:10px 16px 12px}
+  .ticker{grid-template-columns:repeat(2,minmax(0,1fr))}
   .metric .n{font-size:22px}
-  .bar{padding:10px 16px}.lede{padding:10px 16px 0}
+  .metric{padding:10px 14px}
+  .bar{padding:10px 16px}.lede{padding:8px 16px 0}
   .app{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0;flex:none}
   .explorer{min-height:0;flex:none}
   .list{overflow:visible;flex:none}
@@ -231,8 +251,11 @@ footer a{color:var(--ink-2)}
       <button type="button" onclick="openDlg('about')">About</button>
     </nav>
   </div>
-  <p class="lede">An AI reads Minnesota's weekly environmental review notices and flags data center projects, including ones filed under other names, then maps them against reservations and treaty cession areas. For tribal environmental and natural resource staff, and anyone following these projects. An early warning, not an authority. <a href="#" onclick="openDlg('how');return false">Limits and method</a></p>
-  <div class="ticker" id="ticker" role="group" aria-label="Summary and quick filters"></div>
+  <p class="lede">Tracking data center proposals across Minnesota and their relationship to tribal lands and treaty rights. <a href="#" onclick="openDlg('how');return false">How it works</a></p>
+  <div class="summary">
+    <div class="ticker" id="ticker" role="group" aria-label="Summary and quick filters"></div>
+    <p class="res-note" id="res-note"></p>
+  </div>
 </header>
 
 <div class="app" id="app" data-view="list">
@@ -269,13 +292,13 @@ footer a{color:var(--ink-2)}
       <summary>Legend <span aria-hidden="true">▾</span></summary>
       <div class="lg">
         <h5>Projects</h5>
-        <div class="it"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/></svg>Confirmed data center</div>
-        <div class="it"><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#fff" stroke="#eb6834" stroke-width="3"/></svg>Possible data center</div>
-        <div class="it"><svg width="16" height="16"><rect x="4" y="4" width="8" height="8" transform="rotate(45 8 8)" fill="#1baf7a" stroke="#fff"/></svg>Power line for a data center</div>
+        <div class="it"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#356FA3" stroke="#fff" stroke-width="2"/></svg>Confirmed data center</div>
+        <div class="it"><svg width="16" height="16"><rect x="4" y="4" width="8" height="8" transform="rotate(45 8 8)" fill="#C87536" stroke="#fff" stroke-width="1.5"/></svg>Possible data center</div>
+        <div class="it"><svg width="16" height="16"><rect x="3" y="3" width="10" height="10" rx="2" fill="#3a7a5c" stroke="#fff" stroke-width="1.5"/></svg>Power line for a data center</div>
         <h5>Land</h5>
-        <div class="it"><svg width="16" height="12"><rect x="1" y="1" width="14" height="10" rx="2" fill="rgba(44,74,58,.4)" stroke="#2c4a3a"/></svg>Reservation / trust land</div>
-        <div class="it"><svg width="16" height="12"><rect x="1" y="1" width="14" height="10" rx="2" fill="rgba(138,102,64,.18)" stroke="#6b4a2b" stroke-width="2"/></svg>Cession area, rights reserved</div>
-        <div class="it"><svg width="16" height="12"><rect x="1" y="1" width="14" height="10" rx="2" fill="none" stroke="#8a6640" stroke-dasharray="3 2"/></svg>Other treaty cession area</div>
+        <div class="it"><svg width="16" height="12"><rect x="1" y="1" width="14" height="10" rx="2" fill="rgba(49,93,73,.4)" stroke="#315D49"/></svg>Reservation / trust land</div>
+        <div class="it"><svg width="16" height="12"><rect x="1" y="1" width="14" height="10" rx="2" fill="rgba(169,130,82,.18)" stroke="#A98252" stroke-width="2"/></svg>Cession area, rights reserved</div>
+        <div class="it"><svg width="16" height="12"><rect x="1" y="1" width="14" height="10" rx="2" fill="none" stroke="#A98252" stroke-dasharray="3 2"/></svg>Other treaty cession area</div>
         <div class="layers"><label><input type="checkbox" id="lyr-res" checked> Reservations</label><label><input type="checkbox" id="lyr-ced" checked> Treaty areas</label></div>
         <a href="#" class="more" onclick="openDlg('how','land');return false">What do these mean?</a>
       </div>
@@ -388,7 +411,7 @@ const today=new Date();
 const daysLeft=d=>d?Math.floor((new Date(d+'T23:59:00')-today)/86400000):null;
 const isOpen=p=>!!p.comment_deadline&&daysLeft(p.comment_deadline)>=0;
 const fmt=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-const KIND={confirmed:["Confirmed data center","#2a78d6"],possible:["Possible data center","#eb6834"],related:["Power line for a data center","#1baf7a"]};
+const KIND={confirmed:["Confirmed data center","#356FA3"],possible:["Possible data center","#C87536"],related:["Power line for a data center","#3a7a5c"]};
 const rightsArea=p=>p.cessions.some(c=>c.rights_kept);
 const shortRes=n=>n.replace(/ Reservation$/,'').replace(/ Indian Community$/,'');
 function plainStep(st){
@@ -402,9 +425,10 @@ function plainStep(st){
 }
 const agencyKind=r=>/Commission|Department|Agency|State/i.test(r||'')?'state agency':/County/i.test(r||'')?'county government':'city government';
 const commentTag=p=>isOpen(p)?`<span class="tag open">Comments open · due ${fmt(p.comment_deadline)}</span>`:p.comment_deadline?`<span class="tag closed">Comment period closed</span>`:`<span class="tag closed">No open comment period</span>`;
+const precLabel=p=>p.location_precision&&p.location_precision.includes('county')?'county center':'city center';
 function relLine(p){
   const t=p.cessions[0]; const parts=[];
-  parts.push(p.on_reservation_or_trust?`On ${p.on_reservation_or_trust}`:`${p.nearest_reservation_mi} mi from ${shortRes(p.nearest_reservation)}`);
+  parts.push(p.on_reservation_or_trust?`On ${p.on_reservation_or_trust}`:`Approx. ${p.nearest_reservation_mi} mi from ${shortRes(p.nearest_reservation)}`);
   if(t) parts.push(`${t.year} cession area${t.rights_kept?' (rights reserved)':''}`);
   return parts.join(' · ');
 }
@@ -419,8 +443,8 @@ const mapVisible=()=>document.getElementById('map').offsetWidth>0;
 let pendingFit=null;
 function fit(b,o){if(mapVisible())map.flyToBounds(b,o);else pendingFit=[b,o]}
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);
-const cedStyle=f=>f.properties.rights_kept?{color:'#6b4a2b',weight:2.2,fillColor:'#8a6640',fillOpacity:0.13}:{color:'#8a6640',weight:1,dashArray:'5 4',fillColor:'#8a6640',fillOpacity:0.03};
-const resStyle=f=>({color:'#2c4a3a',weight:1.3,fillColor:'#2c4a3a',fillOpacity:f.properties.layer==='reservation'?0.38:0.2});
+const cedStyle=f=>f.properties.rights_kept?{color:'#A98252',weight:2.2,fillColor:'#A98252',fillOpacity:0.13}:{color:'#A98252',weight:1,dashArray:'5 4',fillColor:'#A98252',fillOpacity:0.03};
+const resStyle=f=>({color:'#315D49',weight:1.3,fillColor:'#315D49',fillOpacity:f.properties.layer==='reservation'?0.38:0.2});
 const treatyLayers={},resLayers={};
 const cedLayer=L.geoJSON(BOUNDS,{filter:f=>f.properties.layer==='ceded',style:cedStyle,onEachFeature:(f,l)=>{const p=f.properties;treatyLayers[p.label]=l;
   l.bindPopup(()=>{const inside=PROJECTS.filter(q=>q.cessions.some(c=>c.label===p.label));
@@ -440,8 +464,8 @@ function labels(){const z=map.getZoom();(z>=5&&z<=8)?tLabels.addTo(map):tLabels.
 map.on('zoomend',labels);labels();
 
 function icon(p,big){const c=KIND[p.category][1],s=big?1.4:1,w=Math.round(22*s);
-  const svg=p.category==='related'?`<svg width="${w}" height="${w}" viewBox="0 0 22 22"><rect x="6" y="6" width="10" height="10" transform="rotate(45 11 11)" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`
-   :p.category==='possible'?`<svg width="${w}" height="${w}" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7.5" fill="#fff" stroke="${c}" stroke-width="4"/></svg>`
+  const svg=p.category==='related'?`<svg width="${w}" height="${w}" viewBox="0 0 22 22"><rect x="4" y="4" width="14" height="14" rx="2" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`
+   :p.category==='possible'?`<svg width="${w}" height="${w}" viewBox="0 0 22 22"><rect x="5" y="5" width="12" height="12" transform="rotate(45 11 11)" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`
    :`<svg width="${w}" height="${w}" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="${c}" stroke="#fff" stroke-width="2.5"/></svg>`;
   return L.divIcon({html:svg,className:'',iconSize:[w,w],iconAnchor:[w/2,w/2]})}
 const markers={},seen={};
@@ -455,15 +479,15 @@ function toggleFull(){const a=document.getElementById('app');a.classList.toggle(
 /* ---------- ticker + chips ---------- */
 const sitesOf=ps=>new Set(ps.map(p=>p.site||p.id)).size;
 function ticker(){
-  const all=PROJECTS,c=k=>all.filter(p=>p.category===k).length,open=all.filter(isOpen).length,r=all.filter(rightsArea).length;
+  const all=PROJECTS,c=k=>all.filter(p=>p.category===k).length,open=all.filter(isOpen).length;
   const onRes=all.filter(p=>p.on_reservation_or_trust).length;
-  const M=[["all",all.length,`about ${sitesOf(all)} sites`,`Projects tracked · ${onRes?onRes+" on":"none on"} reservation land`,null],
-    ["confirmed",c('confirmed'),"","Confirmed data centers","#2a78d6"],
-    ["possible",c('possible'),"","Possible, need checking","#eb6834"],
-    ["rights",r,"","In the 1854 rights area","#8a6640"],
-    ["open",open,open?"":"none right now","Open for comment","#b3261e"]];
+  const M=[["all",all.length,`about ${sitesOf(all)} sites`,"Projects tracked",null],
+    ["confirmed",c('confirmed'),"","Confirmed data centers","#356FA3"],
+    ["possible",c('possible'),"","Possible, need checking","#C87536"],
+    ["open",open,open?"":"none right now","Open for comment","#B6423C"]];
   document.getElementById('ticker').innerHTML=M.map(([k,n,sub,l,col])=>`<button type="button" class="metric" data-k="${k}" aria-pressed="${isActive(k)}"><div class="n">${n}${sub?`<small>${sub}</small>`:''}</div><div class="l">${col?`<span class="sw" style="background:${col}"></span>`:''}${l}</div></button>`).join('');
   document.querySelectorAll('.metric').forEach(b=>b.onclick=()=>quick(b.dataset.k));
+  document.getElementById('res-note').textContent=onRes?`${onRes} project${onRes>1?'s':''} on reservation or trust land.`:`None of the ${all.length} projects tracked are on reservation or trust land.`;
 }
 const isActive=k=>k==='all'?(!S.cat&&!S.open&&!S.rights&&!S.q&&!S.nation):k==='open'?S.open:k==='rights'?S.rights:S.cat===k;
 function quick(k){
@@ -472,7 +496,7 @@ function quick(k){
   render();if(innerWidth<=900)setView('list');
 }
 function chips(){
-  const C=[["open","Comments open",'#b3261e'],["confirmed","Confirmed",'#2a78d6'],["possible","Possible",'#eb6834'],["related","Power lines",'#1baf7a'],["rights","1854 rights area",'#8a6640']];
+  const C=[["open","Comments open",'#B6423C'],["confirmed","Confirmed",'#356FA3'],["possible","Possible",'#C87536'],["related","Power lines",'#3a7a5c'],["rights","1854 rights area",'#A98252']];
   document.getElementById('chips').innerHTML=C.map(([k,l,c])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${isActive(k)}"><span class="dot" style="background:${c}"></span>${l}</button>`).join('');
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>quick(b.dataset.k));
 }
@@ -493,12 +517,16 @@ function matches(p){
   return true;
 }
 function card(p){
+  const open=isOpen(p);
+  const commentBlock=open?`<div class="pc-comment open"><span class="pc-comment-label">Public comment</span>Open until ${fmt(p.comment_deadline)}</div>`:p.comment_deadline?`<div class="pc-comment"><span class="pc-comment-label">Comment</span>Closed ${fmt(p.comment_deadline)}</div>`:'';
   return `<button type="button" class="pc" data-cat="${p.category}" id="c-${p.id}" aria-current="false" onclick="select('${p.id}',true)">
-    <div class="tags"><span class="tag ${p.category}">${KIND[p.category][0]}</span>${commentTag(p)}</div>
+    <div class="pc-class ${p.category}">${KIND[p.category][0]}</div>
     <h3>${p.name}</h3>
     <div class="loc">${p.location}</div>
-    <div class="rel"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.5A4 4 0 0 0 2 4.5C2 7.4 6 11 6 11z" fill="none" stroke="#6b4a2b" stroke-width="1.3"/></svg><span>${relLine(p)}</span></div>
+    ${commentBlock}
+    <div class="rel"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.5A4 4 0 0 0 2 4.5C2 7.4 6 11 6 11z" fill="none" stroke="#A98252" stroke-width="1.3"/></svg><span>${relLine(p)}</span></div>
     <div class="stage">${p.process} · ${p.latest_step}</div>
+    <span class="pc-link">View project details →</span>
   </button>`;
 }
 const order={confirmed:0,possible:1,related:2};
@@ -529,11 +557,12 @@ function clearHL(){hl.forEach(([l,st])=>l.setStyle(st));hl=[];Object.entries(mar
 function panelHTML(p){
   const k=termKey(p.process),latest=p.notices[0],t=p.cessions;
   const open=isOpen(p);
+  const pl=precLabel(p);
   const callout=open
     ?`<div class="callout open"><div class="k">Public comment open</div><div class="v">Comments due ${fmt(p.comment_deadline)}</div><div class="v2">${daysLeft(p.comment_deadline)} days left. Send to ${p.rgu}${p.rgu_phone?' ('+p.rgu_phone+')':''}. The official notice explains how.</div></div>`
     :`<div class="callout"><div class="k">Public comment</div><div class="v">${p.comment_deadline?'Closed '+fmt(p.comment_deadline):'No open comment period listed'}</div><div class="v2">Later permits (air, water, power lines) may have their own ${term('Comment','comment periods')}.</div></div>`;
   const treaty=t.length?t.map(c=>`Inside the approximate <b>${c.year} ${c.nation.split(' (')[0]} cession area</b>${c.rights_kept?', where Ojibwe bands reserved rights to hunt and fish':''}.`).join(' '):'Not inside a mapped treaty cession area.';
-  const flag=p.category!=='confirmed'?`<div class="sec"><h4>Why it's flagged and what's unverified</h4><div class="flag"><b>${p.category==='possible'?'Not confirmed as a data center.':'Infrastructure, not a data center.'}</b> ${p.note||''}</div></div>`:(p.note?`<div class="sec"><h4>Worth knowing</h4><p>${p.note}</p></div>`:'');
+  const flag=p.category!=='confirmed'?`<div class="flag"><b>${p.category==='possible'?'Not confirmed as a data center.':'Infrastructure, not a data center.'}</b> ${p.note||''}</div>`:(p.note?`<p>${p.note}</p>`:'');
   const same=p.same_site_as.length?`<p><b>May be the same site as:</b> ${p.same_site_as.join('; ')}.</p>`:'';
   const todo=[];
   if(open)todo.push(`<b>Comment by ${fmt(p.comment_deadline)}</b> to ${p.rgu}${p.rgu_phone?' at '+p.rgu_phone:''}.`);
@@ -545,19 +574,34 @@ function panelHTML(p){
     <div class="tags"><span class="tag ${p.category}">${KIND[p.category][0]}</span>${commentTag(p)}</div>
     <h2 id="ptitle">${p.name}</h2>
     <p class="p-loc">${p.location} <small>· ${p.location_precision}</small></p>
-    ${callout}
-    <div class="facts">
-      <div class="fact"><div class="k">Review stage</div><div class="v">${k?term(k,p.process):p.process}<small>${plainStep(p.latest_step)}</small></div></div>
-      <div class="fact"><div class="k">${term('RGU','Reviewing agency')}</div><div class="v">${p.rgu||'Not listed'}<small>The ${agencyKind(p.rgu)} running the review and making the call.${p.rgu_phone?`<br><a href="tel:${p.rgu_phone}">${p.rgu_phone}</a>`:''}</small></div></div>
-      <div class="fact"><div class="k">Nearest reservation</div><div class="v">${p.on_reservation_or_trust?'On '+p.on_reservation_or_trust:p.nearest_reservation_mi+' miles'}<small>${p.nearest_reservation}</small></div></div>
-      <div class="fact"><div class="k">Tribal consultation</div><div class="v">Not mentioned<small>The public notices don't say whether tribes were consulted.</small></div></div>
+    <div class="p-review">Human review: not yet</div>
+
+    <div class="sec"><h4>Geographic relationship</h4>
+      <p>${treaty} <span class="term" data-term="Cession" role="button" tabindex="0">What's a cession area?</span></p>
+      <div class="facts">
+        <div class="fact"><div class="k">Nearest reservation</div><div class="v">${p.on_reservation_or_trust?'On '+p.on_reservation_or_trust:'Approx. '+p.nearest_reservation_mi+' miles'}<small>${p.nearest_reservation}${p.on_reservation_or_trust?'':` (from ${pl})`}</small></div></div>
+        <div class="fact"><div class="k">Tribal consultation</div><div class="v">Not mentioned<small>The public notices don't say whether tribes were consulted.</small></div></div>
+      </div>
+      <p class="geo-caveat">Approximate boundary. Location alone doesn't determine legal impact, and rights aren't limited to the lines shown.</p>
     </div>
-    <div class="sec"><h4>Treaty land</h4><p>${treaty} <span class="term" data-term="Cession" role="button" tabindex="0">What's a cession area?</span></p><p style="color:var(--ink-3);font-size:13px">Approximate boundary. Location alone doesn't determine legal impact, and rights aren't limited to the lines shown.</p></div>
-    ${flag}
-    ${same?`<div class="sec"><h4>Possibly the same place</h4>${same}</div>`:''}
-    <div class="sec"><h4>What you can do</h4><ul>${todo.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+
+    <div class="sec"><h4>Environmental review &amp; public comment</h4>
+      ${callout}
+      <div class="facts">
+        <div class="fact"><div class="k">Review stage</div><div class="v">${k?term(k,p.process):p.process}<small>${plainStep(p.latest_step)}</small></div></div>
+        <div class="fact"><div class="k">${term('RGU','Reviewing agency')}</div><div class="v">${p.rgu||'Not listed'}<small>The ${agencyKind(p.rgu)} running the review and making the call.${p.rgu_phone?`<br><a href="tel:${p.rgu_phone}">${p.rgu_phone}</a>`:''}</small></div></div>
+      </div>
+    </div>
+
     <div class="sec"><h4>Official notices · ${p.notices.length}</h4><ol class="tl">${p.notices.map(x=>`<li><div class="d">${x.date}</div><div class="s">${x.step}${x.deadline?' · comments due '+x.deadline:''} · <a href="${x.url}" target="_blank" rel="noopener">EQB Monitor ${x.volume}</a></div>${x.quote?`<q>${x.quote}</q>`:''}</li>`).join('')}</ol></div>
-    <p class="caveat">Early warning, not an authority. Locations are ${p.location_precision.split(';')[0].replace(' (approx.)','')} points and treaty lines are approximate. Check the official notice before acting.</p>
+
+    <div class="sec"><h4>${p.category!=='confirmed'?"Verification and limitations":"Notes and limitations"}</h4>
+      ${flag}
+      ${same}
+      <div class="sec todo"><h4>What you can do</h4><ul>${todo.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    </div>
+
+    <p class="caveat">Early warning, not an authority. Locations are ${pl} points and treaty lines are approximate. Check the official notice before acting.</p>
   </div>`;
 }
 function select(id,fly){

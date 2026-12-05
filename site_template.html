@@ -9,7 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.21/leaflet-maplibre-gl.js"></script>
 <style>
 /* ===== Tokens ===== */
 :root{
@@ -115,7 +118,7 @@ nav.main button:hover,nav.main button[aria-current=true]{opacity:1;background:rg
 /* ===== Map ===== */
 .mapwrap{position:relative;min-height:0;background:#e9e6df}
 #map{position:absolute;inset:0}
-.leaflet-tile-pane{filter:grayscale(.7) sepia(.08) brightness(1.05) contrast(.9)}
+/* grayscale filter removed — vector basemap handles its own styling */
 .leaflet-container{font:inherit}
 .mapctl{position:absolute;top:12px;left:56px;z-index:500;display:flex;gap:6px}
 .mbtn{background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:6px 10px;font-size:13px;cursor:pointer;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:6px}
@@ -315,6 +318,7 @@ footer a{color:var(--ink-2)}
       <div class="layer-toggles">
         <label><input type="checkbox" id="lyr-res" checked> Reservations</label>
         <label><input type="checkbox" id="lyr-ced"> Treaty areas</label>
+        <label><input type="checkbox" id="lyr-hydro"> Lakes &amp; rivers</label>
       </div>
     </div>
     <div class="ex-meta"><span id="count" aria-live="polite"></span><span id="sort-label">Open for comment first</span></div>
@@ -474,12 +478,72 @@ function distText(p){
 const S={q:'',cat:null,open:false,rights:false,nation:''};
 
 /* ---------- map ---------- */
-const MN=[[43.4,-97.3],[49.4,-89.4]];
-const map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([46.35,-94.2],6);
+const MN=[[43.5,-96.9],[49.4,-89.5]];
+const map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).fitBounds(MN);
 const mapVisible=()=>document.getElementById('map').offsetWidth>0;
 let pendingFit=null;
 function fit(b,o){if(mapVisible())map.flyToBounds(b,o);else pendingFit=[b,o]}
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);
+
+/* §19A: OpenFreeMap vector basemap (free, no key) with fallback to plain OSM */
+const OFM_ATTR='© <a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://openmaptiles.org">OpenMapTiles</a> © <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>';
+let baseTile;
+
+function fallbackToOSM(){
+  baseTile=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+  baseTile.addTo(map);
+}
+
+(function initBasemap(){
+  if(typeof L.maplibreGL==='undefined'){fallbackToOSM();return}
+  try{
+    fetch('https://tiles.openfreemap.org/styles/positron')
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(style=>{
+      /* Customize style to site palette */
+      style.layers=style.layers.filter(ly=>{
+        const id=ly.id.toLowerCase();
+        /* §19 accuracy rule: hide any aboriginal/indigenous land boundaries or fills */
+        if(id.includes('aboriginal')||id.includes('indigenous'))return false;
+        return true;
+      });
+      style.layers.forEach(ly=>{
+        const id=ly.id.toLowerCase();
+        /* Hide park/protected-area fills that could include aboriginal lands */
+        if(id.includes('national_park')||id.includes('national-park')||(id.includes('park')&&id.includes('fill'))){
+          ly.paint=ly.paint||{};ly.paint['fill-opacity']=0;
+        }
+        /* Softer land background */
+        if(ly.type==='background'&&ly.paint){
+          ly.paint['background-color']='#F3F1EC';
+        }
+        /* Soft blue water */
+        if(id.includes('water')&&!id.includes('label')&&!id.includes('name')&&ly.paint){
+          if(ly.paint['fill-color'])ly.paint['fill-color']='#C8DDE8';
+          if(ly.paint['line-color'])ly.paint['line-color']='#A8C4D4';
+        }
+        /* Quiet labels */
+        if(ly.type==='symbol'&&ly.paint&&ly.paint['text-color']){
+          if(typeof ly.paint['text-color']==='string')
+            ly.paint['text-color']='#6d7069';
+        }
+      });
+      baseTile=L.maplibreGL({style:style,attribution:OFM_ATTR});
+      baseTile.addTo(map);
+      /* Monitor for load errors */
+      const gl=baseTile.getMaplibreMap();
+      let errCount=0;
+      gl.on('error',()=>{errCount++;if(errCount>5){baseTile.remove();fallbackToOSM()}});
+    })
+    .catch(()=>fallbackToOSM());
+  }catch(e){fallbackToOSM()}
+})();
+
+/* §19C: USGS hydrography overlay (National Hydrography Dataset, public domain) */
+const hydroLayer=L.tileLayer.wms('https://basemap.nationalmap.gov/arcgis/services/USGSHydroCached/MapServer/WMSServer',{
+  layers:'0',transparent:true,format:'image/png',opacity:0.5,
+  attribution:'USGS National Hydrography Dataset'
+});
+document.getElementById('lyr-hydro').onchange=e=>e.target.checked?hydroLayer.addTo(map):hydroLayer.remove();
 const cedStyle=f=>f.properties.rights_kept?{color:'#A98252',weight:2.2,fillColor:'#A98252',fillOpacity:0.13}:{color:'#A98252',weight:1,dashArray:'5 4',fillColor:'#A98252',fillOpacity:0.03};
 const resStyle=f=>({color:'#315D49',weight:1.3,fillColor:'#315D49',fillOpacity:f.properties.layer==='reservation'?0.38:0.2});
 const treatyLayers={},resLayers={};

@@ -481,7 +481,7 @@ const S={q:'',cat:null,open:false,rights:false,nation:''};
 const MN=[[43.5,-96.9],[49.4,-89.5]];
 const map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).fitBounds(MN);
 const mapVisible=()=>document.getElementById('map').offsetWidth>0;
-let pendingFit=null;
+let pendingFit=mapVisible()?null:[MN,{}];
 function fit(b,o){if(mapVisible())map.flyToBounds(b,o);else pendingFit=[b,o]}
 
 /* §19A: OpenFreeMap vector basemap (free, no key) with fallback to plain OSM */

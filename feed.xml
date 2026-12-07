@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Data Center Watch for Tribal Nations</title>
+  <subtitle>Tracking data center proposals near reservation land and ceded territories in Minnesota. Data from EQB Environmental Review Monitor notices. Boundaries are approximate and are not a determination of rights.</subtitle>
+  <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/" rel="alternate"/>
+  <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/feed.xml" rel="self"/>
+  <id>tag:wjwheel1986.github.io,2025:treaty-datacenter-watch</id>
+  <updated>2026-12-07T00:33:05Z</updated>
+  <author>
+    <name>Data Center Watch for Tribal Nations</name>
+  </author>
+  <rights>Public data compiled from Minnesota EQB Monitor notices, U.S. Census TIGERweb, and USFS Royce cession data. Provided as-is for research and advocacy. Verify facts with official sources.</rights>
+  <entry>
+    <title>Harmony Group Data Center — Petition exempt from review</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=harmony-group" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2026-11-10:harmony-group</id>
+    <updated>2026-11-10T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Harmony Group Data Center&lt;/strong&gt; — Petition exempt from review&lt;/p&gt;
+&lt;p&gt;Location: Hermantown, St. Louis County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Fond du Lac Reservation (10.5 mi)&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Hermantown Industrial AUAR (possible data center site) — AUAR adoption</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=hermantown-auar" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2026-10-20:hermantown-auar</id>
+    <updated>2026-10-20T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Hermantown Industrial AUAR (possible data center site)&lt;/strong&gt; — AUAR adoption&lt;/p&gt;
+&lt;p&gt;Location: Hermantown, St. Louis County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Fond du Lac Reservation (10.5 mi)&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;This project has not been confirmed as a data center. See the site for why it was flagged and what is unverified.&lt;/em&gt;&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>North Rochester to Skyway 345 kV Transmission Line (for Google) — see notice</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=skyway-345" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2026-09-08:skyway-345</id>
+    <updated>2026-09-08T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;North Rochester to Skyway 345 kV Transmission Line (for Google)&lt;/strong&gt; — see notice&lt;/p&gt;
+&lt;p&gt;Location: Pine Island area, Goodhue County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Prairie Island Indian Community (28.8 mi)&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>St. Louis County 230 kV Transmission Line (to a facility in Hermantown) — see notice</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=stlouis-230" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2026-09-08:stlouis-230</id>
+    <updated>2026-09-08T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;St. Louis County 230 kV Transmission Line (to a facility in Hermantown)&lt;/strong&gt; — see notice&lt;/p&gt;
+&lt;p&gt;Location: Hermantown, St. Louis County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Fond du Lac Reservation (10.5 mi)&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Inver Grove Heights Data Center — Petition exempt from review</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=igh-dc" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2026-08-04:igh-dc</id>
+    <updated>2026-08-04T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Inver Grove Heights Data Center&lt;/strong&gt; — Petition exempt from review&lt;/p&gt;
+&lt;p&gt;Location: Inver Grove Heights, Dakota County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Shakopee Mdewakanton Sioux Community (21.1 mi)&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Monticello Technology Campus / Scannell Technology Park (possible data center) — Petition exempt from review; petition on hold</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=monticello-tech" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2026-04-21:monticello-tech</id>
+    <updated>2026-04-21T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Monticello Technology Campus / Scannell Technology Park (possible data center)&lt;/strong&gt; — Petition exempt from review; petition on hold&lt;/p&gt;
+&lt;p&gt;Location: Monticello Township, Wright County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Shakopee Mdewakanton Sioux Community (41.2 mi)&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;This project has not been confirmed as a data center. See the site for why it was flagged and what is unverified.&lt;/em&gt;&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Nobles County Data Center AUAR — Draft order for review</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=nobles-dc" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2026-03-17:nobles-dc</id>
+    <updated>2026-03-17T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Nobles County Data Center AUAR&lt;/strong&gt; — Draft order for review&lt;/p&gt;
+&lt;p&gt;Location: Summit Lake &amp; Elk Townships, Nobles County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Flandreau Reservation (46.9 mi)&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Project Skyway, Pine Island (possible data center) — Petition exempt from EAW</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=project-skyway" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2025-12-23:project-skyway</id>
+    <updated>2025-12-23T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Project Skyway, Pine Island (possible data center)&lt;/strong&gt; — Petition exempt from EAW&lt;/p&gt;
+&lt;p&gt;Location: Pine Island &amp; Pine Island Twp, Goodhue County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Prairie Island Indian Community (28.8 mi)&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;This project has not been confirmed as a data center. See the site for why it was flagged and what is unverified.&lt;/em&gt;&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Hermantown Data Center — Petition exempt from review</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=hermantown-dc" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2025-12-09:hermantown-dc</id>
+    <updated>2025-12-09T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Hermantown Data Center&lt;/strong&gt; — Petition exempt from review&lt;/p&gt;
+&lt;p&gt;Location: Hermantown, St. Louis County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Fond du Lac Reservation (10.5 mi)&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Cannon Falls Industrial AUAR (possible data center) — AUAR adoption</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=cannon-falls" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2025-09-16:cannon-falls</id>
+    <updated>2025-09-16T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Cannon Falls Industrial AUAR (possible data center)&lt;/strong&gt; — AUAR adoption&lt;/p&gt;
+&lt;p&gt;Location: Cannon Falls &amp; Randolph Twp, Goodhue/Dakota&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Prairie Island Indian Community (14.3 mi)&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;This project has not been confirmed as a data center. See the site for why it was flagged and what is unverified.&lt;/em&gt;&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Archer Datacenters Faribault Campus — EIS need decision</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=archer-faribault" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2025-09-02:archer-faribault</id>
+    <updated>2025-09-02T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Archer Datacenters Faribault Campus&lt;/strong&gt; — EIS need decision&lt;/p&gt;
+&lt;p&gt;Location: Faribault, Rice County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Shakopee Mdewakanton Sioux Community (31.2 mi)&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Dakota East Area AUAR (possible data center) — AUAR adoption</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=rosemount-dakota-east" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2025-07-22:rosemount-dakota-east</id>
+    <updated>2025-07-22T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;Dakota East Area AUAR (possible data center)&lt;/strong&gt; — AUAR adoption&lt;/p&gt;
+&lt;p&gt;Location: Rosemount, Dakota County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Shakopee Mdewakanton Sioux Community (15.4 mi)&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;This project has not been confirmed as a data center. See the site for why it was flagged and what is unverified.&lt;/em&gt;&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>North Mankato Industrial AUAR, 'Project Deacon' (possible data center) — AUAR adoption</title>
+    <link href="https://wjwheel1986.github.io/treaty-datacenter-watch/?id=north-mankato" rel="alternate"/>
+    <id>tag:wjwheel1986.github.io,2025-07-01:north-mankato</id>
+    <updated>2025-07-01T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;&lt;strong&gt;North Mankato Industrial AUAR, 'Project Deacon' (possible data center)&lt;/strong&gt; — AUAR adoption&lt;/p&gt;
+&lt;p&gt;Location: North Mankato, Nicollet County&lt;/p&gt;
+&lt;p&gt;Nearest reservation: Shakopee Mdewakanton Sioux Community (47.7 mi)&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;This project has not been confirmed as a data center. See the site for why it was flagged and what is unverified.&lt;/em&gt;&lt;/p&gt;</summary>
+  </entry>
+</feed>
